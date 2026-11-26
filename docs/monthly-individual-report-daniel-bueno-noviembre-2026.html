@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📋 Reporte Individual — Daniel Bueno — Noviembre 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
+  padding: 100px;
+}
+.slide {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  padding: 32px;
+  width: 100%;
+  margin: 0;
+}
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 3px solid #2a5298;
+  padding-bottom: 20px;
+}
+.header h1 { color: #1e3c72; font-size: 2.2rem; font-weight: bold; margin-bottom: 10px; }
+.header .subtitle { color: #666; font-size: 1.1rem; font-style: italic; }
+.sprint-info {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-left: 5px solid #2a5298;
+}
+.sprint-info h3 { color: #1e3c72; margin-bottom: 5px; }
+.sprint-info p { margin-bottom: 4px; font-size: 0.95rem; }
+.content-grid { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; }
+.metric-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  padding: 25px;
+  border-left: 5px solid;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.metric-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.1;
+  transform: translate(30%, -30%);
+}
+.metric-card.summary    { border-left-color: #0d6efd; } .metric-card.summary::before    { background: #0d6efd; }
+.metric-card.capacity   { border-left-color: #6f42c1; } .metric-card.capacity::before   { background: #6f42c1; }
+.metric-card.sprint7    { border-left-color: #6610f2; } .metric-card.sprint7::before    { background: #6610f2; }
+.metric-card.sprint8    { border-left-color: #20c997; } .metric-card.sprint8::before    { background: #20c997; }
+.metric-card.times      { border-left-color: #fd7e14; } .metric-card.times::before      { background: #fd7e14; }
+.metric-card.observations { border-left-color: #198754; } .metric-card.observations::before { background: #198754; }
+.metric-card h3 { color: #1e3c72; font-size: 1.3rem; margin-bottom: 15px; position: relative; z-index: 2; }
+.metric-card .icon { font-size: 2rem; margin-bottom: 10px; position: relative; z-index: 2; }
+.metric-card .description { color: #666; line-height: 1.6; position: relative; z-index: 2; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+.metric-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.metric-item .value { font-size: 2rem; font-weight: bold; color: #1e3c72; display: block; margin-bottom: 5px; }
+.metric-item .label { font-size: 0.85rem; color: #666; }
+table.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+table.report-table thead tr {
+  background: #1e3c72;
+  color: white;
+}
+table.report-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+table.report-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dee2e6;
+}
+table.report-table tbody tr:nth-child(even) { background: #f8f9fa; }
+table.report-table tbody tr:hover { background: #e9ecef; }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: white;
+}
+.badge.done { background: #28a745; }
+.badge.pap { background: #17a2b8; }
+.badge.backlog { background: #6c757d; }
+.badge.historia { background: #6610f2; }
+.badge.error { background: #dc3545; }
+.badge.alta { background: #dc3545; }
+.badge.media { background: #ffc107; color: #333; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <h1>📋 Reporte Individual — Daniel Bueno</h1>
+    <p class="subtitle">Noviembre 2026 · Sprint 21.26 y Sprint 22.26 · Operación Ciencuadras</p>
+  </div>
+
+  <div class="sprint-info">
+    <h3>👤 Información del Recurso</h3>
+    <p><strong>Nombre:</strong> Daniel Bueno (daniel.bueno.ext@segurosbolivar.com)</p>
+    <p><strong>Proyecto:</strong> [GD-768] E.O. Ciencuadras &amp; Ecosistema Home — Operación Ciencuadras</p>
+    <p><strong>Período evaluado:</strong> Noviembre 2026 (Sprint 21.26 y Sprint 22.26)</p>
+    <p><strong>Fecha del reporte:</strong> 26 de noviembre de 2026 (corte al día de generación)</p>
+    <p><strong>Cuentas Jira:</strong> cuenta nueva <code>daniel.bueno.ext@segurosbolivar.com</code> (migración corporativa desde <code>daniel.bueno@samtel.eu</code>). Este reporte unifica el trabajo de ambas cuentas.</p>
+    <p><strong>Capacidad del mes:</strong> 160h completas, sin incapacidades ni permisos.</p>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- SECCIÓN 1: RESUMEN EJECUTIVO -->
+    <div class="metric-card summary">
+      <div class="icon">📊</div>
+      <h3>1. Resumen Ejecutivo</h3>
+      <div class="description">
+        <div class="metric-grid">
+          <div class="metric-item"><span class="value">11</span><span class="label">HUs Completadas</span></div>
+          <div class="metric-item"><span class="value" style="color:#dc3545;">3</span><span class="label">Errores Productivos</span></div>
+          <div class="metric-item"><span class="value">109.3h</span><span class="label">Horas Logueadas</span></div>
+          <div class="metric-item"><span class="value" style="color:#28a745;">68.8%</span><span class="label">Tasa Completitud HUs</span></div>
+        </div>
+        <p style="margin-top:18px; font-size:0.92rem; color:#495057;">
+Tercer mes de Daniel en el equipo Ciencuadras, con foco en <strong>soporte operativo</strong> (Service Requests y errores productivos sobre leads y publicaciones) y <strong>ajustes de frontend</strong> derivados de la pruebatón. En el <strong>Sprint 21.26</strong> cerró 2 Solicitudes de Cambio de Datos: un cliente con integración propia cuyas publicaciones se rechazaban por las fotos (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a>) y el cruce de reportes de leads entre dos empresas del mismo grupo inmobiliario (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a>). En el <strong>Sprint 22.26</strong> llevó 9 de 14 casos a estado terminal: 2 errores productivos, leads duplicados de una misma clienta en varios inmuebles (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a>) y opciones inconsistentes en la pantalla de publicación de la nueva infra (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a>); el SR de validación de datos ficticios en el registro de leads (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">GD768-17464</a>); y 6 Historias: no disparar agentes en Remates (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">GD768-17429</a>), despliegue del SR de reportes de leads (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">GD768-17439</a>), valor mayor a cero y estrato en el publicador (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a>), texto del botón CTA de Arriendo (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">GD768-17995</a>), imágenes y videos rotos en proyectos de Compra nuevo (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a>) y botón de pantalla completa del mapa (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a>). Al corte quedan 3 casos en curso (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">GD768-18055</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18060" style="color:#0d6efd;">GD768-18060</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">GD768-18092</a>) y 2 sin iniciar (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a>). <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18004" style="color:#0d6efd;">GD768-18004</a> se canceló por ser duplicada de <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a> y no se cuenta. <strong>Importante:</strong> ninguna HU tiene estimación en Jira (<code>timeoriginalestimate</code> vacío), por lo que el seguimiento se apoya en horas logueadas: <strong>109.3h logueadas de 160h</strong> (68.3%). <strong>Alcance:</strong> se excluyen las 10 HUs ya reportadas en meses anteriores (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15678" style="color:#0d6efd;">GD768-15678</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15823" style="color:#0d6efd;">GD768-15823</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15850" style="color:#0d6efd;">GD768-15850</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15852" style="color:#0d6efd;">GD768-15852</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15936" style="color:#0d6efd;">GD768-15936</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16105" style="color:#0d6efd;">GD768-16105</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16152" style="color:#0d6efd;">GD768-16152</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16153" style="color:#0d6efd;">GD768-16153</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16231" style="color:#0d6efd;">GD768-16231</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16404" style="color:#0d6efd;">GD768-16404</a>). <strong>Nota de cuenta:</strong> el trabajo se unifica entre la cuenta anterior (<code>daniel.bueno@samtel.eu</code>) y la nueva (<code>daniel.bueno.ext@segurosbolivar.com</code>). Sin incapacidades ni permisos: 160h facturables.
+        </p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: APROVECHAMIENTO DE CAPACIDAD -->
+    <div class="metric-card capacity">
+      <div class="icon">⚙️</div>
+      <h3>2. Aprovechamiento de Capacidad Contratada</h3>
+      <div class="description">
+        <p style="font-size:0.92rem; color:#495057; margin-bottom:18px;">
+          Daniel Bueno es un recurso externo con <strong>160 horas contratadas por mes</strong>. Los sprints Sprint 21.26 y Sprint 22.26 cubren aproximadamente 30 días (~1 mes). A continuación se analiza cómo se distribuyeron esas horas.
+        </p>
+
+        <!-- Barra principal -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.85rem; color:#495057; font-weight:600;">Horas logueadas en HUs: 109.3h de 160h contratadas</span>
+            <span style="font-size:0.85rem; color:#1e3c72; font-weight:bold;">68.3%</span>
+          </div>
+          <div style="background:#e9ecef; border-radius:10px; height:30px; overflow:hidden; position:relative;">
+            <div style="background:linear-gradient(90deg, #6f42c1 0%, #9b59b6 100%); width:68.3%; height:100%; border-radius:10px; position:relative;">
+              <span style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; font-weight:bold; font-size:0.85rem;">109.3h logueadas en HUs</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px; font-size:0.78rem; color:#6c757d;">
+            <span>0h</span>
+            <span>160h contratadas</span>
+          </div>
+        </div>
+
+        <!-- Desglose por sprint -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:20px;">
+          <div style="background:white; border-radius:10px; padding:15px; border-left:4px solid #6610f2; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <h4 style="color:#6610f2; margin-bottom:10px; font-size:0.9rem;">🟣 Sprint 21.26</h4>
+            <div style="text-align:center; margin-bottom:8px;">
+              <span style="font-size:2rem; font-weight:bold; color:#6610f2;">20h</span>
+              <span style="display:block; font-size:0.8rem; color:#6c757d;">2 HUs · 12.5% de capacidad</span>
+            </div>
+            <div style="background:#e9ecef; border-radius:8px; height:12px; overflow:hidden;">
+              <div style="background:#6610f2; width:12.5%; height:100%; border-radius:8px;"></div>
+            </div>
+          </div>
+          <div style="background:white; border-radius:10px; padding:15px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">🟢 Sprint 22.26</h4>
+            <div style="text-align:center; margin-bottom:8px;">
+              <span style="font-size:2rem; font-weight:bold; color:#20c997;">89.3h</span>
+              <span style="display:block; font-size:0.8rem; color:#6c757d;">14 HUs · 55.8% de capacidad</span>
+            </div>
+            <div style="background:#e9ecef; border-radius:8px; height:12px; overflow:hidden;">
+              <div style="background:#20c997; width:55.8%; height:100%; border-radius:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Distribución de horas -->
+        <div style="background:white; border-radius:10px; padding:18px; border-left:4px solid #1e3c72; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin-bottom:15px;">
+          <h4 style="color:#1e3c72; margin-bottom:12px; font-size:0.95rem;">📊 Distribución de las 160h contratadas</h4>
+          <div style="display:flex; border-radius:8px; overflow:hidden; height:35px; margin-bottom:12px;">
+            <div style="background:#6610f2; width:12.5%; display:flex; align-items:center; justify-content:center;">
+              <span style="color:white; font-size:0.75rem; font-weight:600;">Sprint 21.26: 20h</span>
+            </div>
+            <div style="background:#20c997; width:55.8%; display:flex; align-items:center; justify-content:center;">
+              <span style="color:white; font-size:0.75rem; font-weight:600;">Sprint 22.26: 89.3h</span>
+            </div>
+            <div style="background:#e9ecef; width:31.7%; display:flex; align-items:center; justify-content:center;">
+              <span style="color:#495057; font-size:0.72rem; font-weight:600;">50.7h</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:20px; font-size:0.82rem; color:#495057; flex-wrap:wrap;">
+            <span>🟣 Sprint 21.26: <strong>20h (12.5%)</strong></span>
+            <span>🟢 Sprint 22.26: <strong>89.3h (55.8%)</strong></span>
+            <span>⬜ Sin asignar a HUs: <strong>50.7h (31.7%)</strong></span>
+          </div>
+        </div>
+
+        <!-- Nota sobre horas sin asignar -->
+        <div style="background:#fff3cd; border-radius:8px; padding:12px; border-left:4px solid #ffc107;">
+          <strong style="color:#856404;">📌 Sobre las 50.7h sin asignar a HUs (31.7%)</strong>
+          <p style="font-size:0.85rem; color:#856404; margin-top:6px; line-height:1.6;">
+            Estas horas no necesariamente son tiempo ocioso. En un equipo Scrum con 4 ambientes, es normal que un desarrollador dedique entre un 10–20% de su capacidad a: ceremonias (planning, daily, retro, refinamiento), soporte a QA, code reviews, investigación técnica, y coordinación con el equipo. El 31.7% de este mes queda por encima de ese rango: 50.7h de las 160h no tienen horas registradas en subtareas de HUs. Como ninguna HU tiene estimación, el indicador se construye solo con horas logueadas.
+          </p>
+        </div>
+
+        <!-- Horas logueadas vs estimadas -->
+        <div style="background:white; border-radius:10px; padding:18px; border-left:4px solid #28a745; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin-top:15px;">
+          <h4 style="color:#28a745; margin-bottom:12px; font-size:0.95rem;">✅ Horas Logueadas vs Capacidad (en subtareas)</h4>
+          <div style="display:flex; border-radius:8px; overflow:hidden; height:35px; margin-bottom:12px;">
+            <div style="background:#28a745; width:68.3%; display:flex; align-items:center; justify-content:center;">
+              <span style="color:white; font-size:0.75rem; font-weight:600;">Logueadas: 109.3h (68.3%)</span>
+            </div>
+            <div style="background:#e9ecef; width:31.7%; display:flex; align-items:center; justify-content:center;">
+              <span style="color:#495057; font-size:0.72rem; font-weight:600;">50.7h</span>
+            </div>
+          </div>
+          <p style="font-size:0.85rem; color:#495057; line-height:1.6;">
+Ninguna de las HUs de Daniel tiene <strong>estimación formal en Jira</strong> (<code>timeoriginalestimate</code> vacío), por lo que el indicador se construye sobre <strong>horas logueadas</strong>, no estimadas. Registró <strong>109.3h logueadas</strong> de 160h contratadas (68.3%) en las 16 HUs reportadas. El esfuerzo se concentró en <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (20h), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a> (18h), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a> (16h) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">GD768-18092</a> (13.5h, en UAT). Las 50.7h restantes no están logueadas en subtareas de HUs; incluyen ceremonias, soporte y trabajo no registrado. Hay inconsistencias de registro: <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> acumula 6.5h aunque sigue en Backlog, y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a> se cerró con 0h logueadas. Parte de las horas de <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a>, creada el 27-oct, pudo registrarse en octubre porque el campo suma el total acumulado de subtareas.
+          </p>
+        </div>
+
+        <!-- Nota sobre horas restantes -->
+        <div style="background:#fff3cd; border-radius:8px; padding:12px; border-left:4px solid #ffc107; margin-top:15px;">
+          <strong style="color:#856404;">📌 Sobre las horas no asignadas a HUs</strong>
+          <p style="font-size:0.85rem; color:#856404; margin-top:6px; line-height:1.6;">
+            En un equipo Scrum con 4 ambientes (dev→qa→pre→prod), es normal que un desarrollador dedique entre un 10–20% de su capacidad a: ceremonias (planning, daily, retro, refinamiento), soporte a QA, code reviews, investigación técnica, y coordinación con el equipo. En noviembre el porcentaje no logueado de Daniel Bueno (31.7%) supera ese rango; ver la nota de horas logueadas y la sección 7.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: SPRINT A -->
+    <div class="metric-card sprint7">
+      <div class="icon">🟣</div>
+      <h3>3. Sprint 21.26 — Detalle de HUs</h3>
+      <div class="description">
+        <div class="metric-grid" style="margin-bottom:20px;">
+          <div class="metric-item"><span class="value">2</span><span class="label">HUs Completadas</span></div>
+          <div class="metric-item"><span class="value">20h</span><span class="label">Horas Logueadas</span></div>
+          <div class="metric-item"><span class="value" style="color:#28a745;">100%</span><span class="label">Completitud</span></div>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Resumen</th>
+              <th>Est. Daniel</th>
+              <th>Est. Referencial</th>
+              <th>Δ</th>
+              <th>Días en tablero (cal.)</th>
+              <th>Estado</th>
+              <th>Análisis de Coherencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a></td>
+              <td>SR N2 — Solicitud de Cambio de Datos: integración propia de un cliente con publicaciones rechazadas por las fotos</td>
+              <td>— (2h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>6 días</td>
+              <td><span class="badge done">Hecho</span></td>
+              <td style="font-size:0.8rem;">Un cliente con integración propia reporta el rechazo de varias publicaciones porque las fotos no cargan, pese a cumplir el formato y el peso aceptados por el portal. SR sin <code>timeoriginalestimate</code>; registró 2h logueadas. Esperó 1 Día | 0 Horas en Por Hacer y pasó 3 Días | 5 Horas entre En Progreso y Hecho. El mismo cliente abrió después un nuevo SR (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a>) por rechazos relacionados con las fotos.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a></td>
+              <td>SR N2 — Solicitud de Cambio de Datos: cruce de reportes de leads entre Prointegral y Cabal y error al consultar números por NIT</td>
+              <td>— (18h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>7 días</td>
+              <td><span class="badge done">Hecho</span></td>
+              <td style="font-size:0.8rem;">En un grupo inmobiliario de dos empresas, Prointegral recibía el informe de leads en un número aunque no tenía números registrados en el gestor (y el sistema no permitía agregarlos), mientras Cabal, que sí tenía número, no recibía el suyo. SR sin estimación formal; registró 18h logueadas, el segundo mayor esfuerzo del mes. Se resolvió entre el 9 y el 12-nov (2 Días | 1 Hora en En Progreso → Hecho) y su despliegue se gestionó en <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">GD768-17439</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 4: SPRINT B -->
+    <div class="metric-card sprint8">
+      <div class="icon">🟢</div>
+      <h3>4. Sprint 22.26 — Detalle de HUs</h3>
+      <div class="description">
+        <div class="metric-grid" style="margin-bottom:20px;">
+          <div class="metric-item"><span class="value">9</span><span class="label">HUs Completadas</span></div>
+          <div class="metric-item"><span class="value" style="color:#dc3545;">3</span><span class="label">Errores Productivos</span></div>
+          <div class="metric-item"><span class="value">89.3h</span><span class="label">Horas Logueadas</span></div>
+          <div class="metric-item"><span class="value" style="color:#28a745;">64.3%</span><span class="label">Completitud HUs</span></div>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Tipo</th>
+              <th>Resumen</th>
+              <th>Est. Daniel</th>
+              <th>Est. Referencial</th>
+              <th>Δ</th>
+              <th>Días en tablero (cal.)</th>
+              <th>Estado</th>
+              <th>Análisis de Coherencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a></td>
+              <td><span class="badge error">Error Productivo</span></td>
+              <td>INC-SOFTWARE Ciencuadras: leads duplicados de una misma clienta en un inmueble y en otros similares</td>
+              <td>— (20h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>23 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Una inmobiliaria reporta que los datos de una misma clienta se replican en el mismo inmueble y en otros similares, con nuevos contactos en distintos días y con origen <code>executeTaskLeads</code>, aunque la clienta indica que no hizo esos reportes. Pide validar el proceso de generación para hallar la causa de la duplicidad. Sin estimación formal; registró 20h logueadas, el mayor esfuerzo del mes. Esperó 6 Días | 3 Horas en Backlog y 5 Días | 0 Horas en Pendiente PAP; el desarrollo (En Progreso → UAT) tomó 8 Días | 4 Horas.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a></td>
+              <td><span class="badge error">Error Productivo</span></td>
+              <td>[Bug Nueva Infra] En la pantalla de publicación las opciones no son las mismas y Mía no aparece</td>
+              <td>— (1.8h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>10 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Reporte de UX/UI sobre la nueva infra (prod.ciencuadras.com, severidad alta): en el panel derecho de la publicación las opciones no coinciden entre inmuebles y no aparece el chat de Mía. Sin estimación formal; registró 1.8h logueadas. Esperó 7 Días | 2 Horas en Backlog; el tramo En Progreso → Pendiente PAP se registró en minutos el 20-nov (QC y UAT sin tiempo propio).</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">GD768-17429</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Remates | No disparar agentes desde el portal en los botones de WhatsApp y "Quiero que me contacten"</td>
+              <td>— (3h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>13 días</td>
+              <td><span class="badge pap">Pendiente PAP</span></td>
+              <td style="font-size:0.8rem;">Para que los leads de Remates que llegan por WhatsApp y "Quiero que me contacten" solo se creen y se envíen a Zoho, sin que el portal dispare agentes (MIA Vendedora, Infobip/Dapta), de modo que el CRM lance los suyos. Sin estimación formal; 3h logueadas. Pasó 7 Días | 4 Horas en En Pruebas UAT antes de llegar a Pendiente PAP (24-nov); está pendiente de salida a Producción.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">GD768-17439</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Despliegue SR <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a> | Cruce de envío de reportes de leads entre Prointegral y Cabal</td>
+              <td>— (2h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>0 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Historia para desplegar la solución del SR <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a>, de modo que los reportes de leads se envíen al número registrado para cada NIT y se puedan consultar, agregar o modificar desde el gestor. Sin estimación formal; 2h logueadas. Pasó a Pendiente PAP 5 minutos después de crearse y esperó 7 Días | 1 Hora hasta Producción (20-nov).</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">GD768-17464</a></td>
+              <td><span class="badge backlog">SR N2</span></td>
+              <td>[MDSB-1151167] Ciencuadras | Validar datos ficticios en el registro de leads (control de caracteres repetidos)</td>
+              <td>— (3h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>15 días</td>
+              <td><span class="badge done">Hecho</span></td>
+              <td style="font-size:0.8rem;">Hoy el registro de leads permite nombres o datos ficticios y las inmobiliarias reportan que se crean constantemente; se propone una regla de control de caracteres repetidos. Sin estimación formal; 3h logueadas. Pasó 8 Días | 3 Horas entre En Progreso y Hecho (26-nov).</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Publicador | Exigir valor mayor a cero y estrato al cambiar el tipo de transacción</td>
+              <td>— (16h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>6 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">El publicador debe obligar a poner un precio mayor a cero y el estrato al cambiar el tipo de transacción, para que no aparezcan inmuebles con valor $0 al ordenar por menor precio (hallazgo de severidad alta del refinamiento del 13-nov). Sin estimación formal; 16h logueadas, el tercer mayor esfuerzo del mes. Se llevó a Pendiente PAP el 18-nov y salió a Producción el 20-nov.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">GD768-17995</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Arriendo | Cambiar el texto del botón CTA a 'Quiero que me contacten'</td>
+              <td>— (5.5h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>7 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Cambio de etiqueta del botón de contacto en Arriendo para que el usuario entienda que lo van a contactar (hallazgo de la hoja Arriendo, fila 30). Sin estimación formal; 5.5h logueadas. Esperó 2 Días | 4 Horas en Backlog y 2 Días | 0 Horas en Por Hacer antes de iniciarse.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Compra nuevo | No mostrar imágenes/videos eliminados ni rotos en el detalle del proyecto</td>
+              <td>— (10h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>6 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Hallazgo crítico en iPhone/Chrome (Compra nuevo, fila 58): las imágenes o videos eliminados no se quitaban y se veían rotos o vacíos en el detalle del proyecto. Sin estimación formal; 10h logueadas. <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18004" style="color:#0d6efd;">GD768-18004</a>, con el mismo título y hallazgo, se canceló como duplicada.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Arriendo | Eliminar el botón de pantalla completa del mapa en el detalle del inmueble</td>
+              <td>— (0h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>2 días</td>
+              <td><span class="badge done">Cerrado</span></td>
+              <td style="font-size:0.8rem;">Hallazgo de severidad media en iPhone 16 Pro Max/Safari: en la pestaña Mapa del detalle, el botón de pantalla completa no funcionaba; se elimina para no sugerir errores. Sin estimación formal y sin horas logueadas. Esperó 5 Días | 0 Horas | 26 Min en Pendiente PAP para pasar a Producción el 26-nov.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">GD768-18055</a></td>
+              <td><span class="badge error">Error Productivo</span></td>
+              <td>INC-SOFTWARE Cien Cuadras: validación del origen de unos leads registrados</td>
+              <td>— (2.5h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>En curso (8 días)</td>
+              <td><span class="badge media">En Progreso</span></td>
+              <td style="font-size:0.8rem;">Una inmobiliaria indica que los contactos de unos leads no dejaron sus datos en el portal y que los leads son falsos; se solicita validar el origen para responder al cliente. Sin estimación formal; 2.5h logueadas. Esperó 5 Días | 5 Horas en Backlog y pasó a En Progreso el 26-nov.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18060" style="color:#0d6efd;">GD768-18060</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Arriendo | No mostrar inmuebles sin foto en el listado de resultados</td>
+              <td>— (5.5h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>En curso (7 días)</td>
+              <td><span class="badge media">En Progreso</span></td>
+              <td style="font-size:0.8rem;">Hallazgo de la pruebatón (Arriendo, fila 26, severidad alta): en el listado de Arriendo en Chía (iPhone) aparecen inmuebles sin foto. Sin estimación formal; 5.5h logueadas. En En Progreso desde el 20-nov.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">GD768-18092</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Tiendas | Evitar que los inmuebles destacados se repitan en el listado de resultados</td>
+              <td>— (13.5h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>En curso (6 días)</td>
+              <td><span class="badge media">En Pruebas UAT</span></td>
+              <td style="font-size:0.8rem;">Las tarjetas del carrusel "Inmuebles destacados" se repiten en el listado de resultados de la misma página (hallazgo de la hoja Arriendo, fila 57, severidad baja). Sin estimación formal; 13.5h logueadas. Pasó a En Pruebas QC el 25-nov y a UAT el 26-nov.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a></td>
+              <td><span class="badge historia">Historia</span></td>
+              <td>Restablecer súper usuario de operación para edición de inmuebles en producción</td>
+              <td>— (6.5h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>Sin iniciar (2 días)</td>
+              <td><span class="badge backlog">Backlog</span></td>
+              <td style="font-size:0.8rem;">Operaciones reportó el 20-nov que el súper usuario desde el que se editan inmuebles no funciona en producción, por lo que debe ingresar a la cuenta de cada cliente. Sin estimación formal. Sigue en Backlog sin transiciones de estado, pero ya registra 6.5h logueadas, lo que sugiere trabajo iniciado sin reflejarlo en el tablero.</td>
+            </tr>
+            <tr>
+              <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a></td>
+              <td><span class="badge backlog">SR N2</span></td>
+              <td>Solicitud de Cambio de Datos: peticiones de un integrador propio rechazadas por las fotos</td>
+              <td>— (0h log)</td>
+              <td style="color:#1e3c72; font-weight:bold;">s/est</td>
+              <td style="color:#6c757d;">— Sin estimación</td>
+              <td>Sin iniciar (2 días)</td>
+              <td><span class="badge backlog">Por Hacer</span></td>
+              <td style="font-size:0.8rem;">El cliente tiene rechazadas todas las peticiones de su integrador (POST /api/update) por temas de fotos: indica que se exigen mínimo 3 fotos, pero las pruebas se hicieron con 10. Es el mismo cliente de <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a>. Se asignó a Daniel y se agregó al Sprint 22.26 el 26-nov; aún sin horas logueadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5: ANÁLISIS DE TIEMPOS -->
+    <div class="metric-card times">
+      <div class="icon">⏱️</div>
+      <h3>5. Análisis de Tiempos</h3>
+      <div class="description">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Sprint 21.26</th>
+              <th>Sprint 22.26</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ítems trabajados</td>
+              <td>2</td>
+              <td>14</td>
+              <td><strong>16</strong></td>
+            </tr>
+            <tr>
+              <td>Ítems a estado terminal</td>
+              <td>2</td>
+              <td>9</td>
+              <td><strong>11</strong></td>
+            </tr>
+            <tr>
+              <td>Ítems en curso al cierre</td>
+              <td>0</td>
+              <td>3 (+2 sin iniciar)</td>
+              <td><strong>3 (+2 sin iniciar)</strong></td>
+            </tr>
+            <tr>
+              <td>Errores Productivos</td>
+              <td>0</td>
+              <td>3</td>
+              <td><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td>Horas estimadas (timeoriginalestimate)</td>
+              <td>s/est</td>
+              <td>s/est</td>
+              <td><strong>Sin estimación formal</strong></td>
+            </tr>
+            <tr>
+              <td>Horas logueadas (en subtareas)</td>
+              <td>20h</td>
+              <td>89.3h</td>
+              <td><strong>109.3h</strong></td>
+            </tr>
+            <tr>
+              <td>Promedio días en tablero por ítem terminal (calendario)</td>
+              <td>6.5 días</td>
+              <td>9.0 días</td>
+              <td><strong>8.5 días</strong></td>
+            </tr>
+            <tr>
+              <td>Tasa de completitud (terminales / trabajados)</td>
+              <td>100%</td>
+              <td>64.3%</td>
+              <td><strong>68.8%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:18px; padding:15px; background:white; border-radius:8px; border-left:4px solid #fd7e14;">
+          <h4 style="color:#fd7e14; margin-bottom:10px; font-size:0.95rem;">📌 Notas sobre tiempos de ciclo</h4>
+          <ul style="list-style:disc; padding-left:20px; font-size:0.88rem; color:#495057; line-height:1.7;">
+            <li><strong>Ninguna HU tiene estimación formal</strong> en Jira (<code>timeoriginalestimate</code> vacío en las 16), por lo que no se puede evaluar coherencia de estimaciones; el seguimiento se apoya en horas logueadas y en el estado de cada ítem.</li>
+            <li>11 de 16 ítems llegaron a estado terminal (frente a 2 de 10 en octubre); 3 quedaron en curso y 2 sin iniciar al cierre.</li>
+            <li>El esfuerzo se concentró en 4 ítems que suman 67.5h (62% de lo logueado): <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (20h), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a> (18h), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a> (16h) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">GD768-18092</a> (13.5h, en UAT).</li>
+            <li>Los ciclos más largos fueron <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (23 días calendario), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">GD768-17464</a> (15) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">GD768-17429</a> (13), con esperas en Backlog, UAT y Pendiente PAP.</li>
+            <li>Los despliegues a Producción se concentraron: 2 HUs el 20-nov (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">17439</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">17939</a>, 15:46) y 4 el 26-nov (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">16434</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">17995</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">18005</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">18013</a>, entre 09:13 y 09:17).</li>
+            <li><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a> se asignó a Daniel el día del corte (26-nov) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> sigue en Backlog con 6.5h logueadas.</li>
+            <li>Nota operativa: el cambio de cuenta corporativa (samtel → segurosbolivar) implicó reasignación de HUs (p. ej. <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a> pasó de la cuenta anterior a la nueva el 6-nov); este reporte unifica ambas cuentas.</li>
+          </ul>
+        </div>
+        <div style="margin-top:18px; padding:15px; background:white; border-radius:8px; border-left:4px solid #0d6efd;">
+          <h4 style="color:#0d6efd; margin-bottom:10px; font-size:0.95rem;">📊 Resumen de Estado de los Ítems</h4>
+          <table class="report-table" style="margin-top:8px;">
+            <thead>
+              <tr>
+                <th>Estado</th>
+                <th>Cantidad</th>
+                <th>HUs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>✅ Estado terminal</td>
+                <td>11</td>
+                <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a> (Hecho), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">16638</a> (Hecho), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">16434</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">17427</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">17439</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">17939</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">17995</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">18005</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">18013</a> (Cerrado), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">17464</a> (Hecho), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">17429</a> (Pendiente PAP)</td>
+              </tr>
+              <tr>
+                <td>— En curso</td>
+                <td>3</td>
+                <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">GD768-18055</a> (En Progreso), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18060" style="color:#0d6efd;">18060</a> (En Progreso), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">18092</a> (En Pruebas UAT)</td>
+              </tr>
+              <tr>
+                <td>— Sin iniciar</td>
+                <td>2</td>
+                <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> (Backlog), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a> (Por Hacer)</td>
+              </tr>
+              <tr>
+                <td>✖ Cancelada (no contabilizada)</td>
+                <td>1</td>
+                <td><a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18004" style="color:#0d6efd;">GD768-18004</a> (duplicada de <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px; font-size:0.88rem; color:#495057; line-height:1.7;">
+No es posible evaluar coherencia de estimaciones porque <strong>ninguno de los ítems del mes tiene <code>timeoriginalestimate</code></strong> en Jira (son en su mayoría Service Requests, errores productivos y hallazgos de pruebas). El análisis se basa en horas logueadas y estado. De 16 ítems trabajados, <strong>11 llegaron a estado terminal</strong>, 3 quedaron en curso y 2 sin iniciar. Recomendación: estimar los ítems antes de trabajarlos (al menos las Historias) para poder medir coherencia y previsibilidad, y registrar el estado real en el tablero (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> acumula horas estando en Backlog).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 6: TIEMPOS DE TRANSICIÓN -->
+    <div class="metric-card" style="border-left-color: #e83e8c;">
+      <div class="icon">🔄</div>
+      <h3>6. Tiempo de Transición entre Etapas por HU</h3>
+      <div class="description">
+        <p style="font-size:0.88rem; color:#495057; margin-bottom:12px;">
+          Tiempo transcurrido entre cada cambio de estado en el flujo de trabajo de Jira. Permite identificar cuellos de botella y etapas donde las HUs permanecen más tiempo.
+        </p>
+
+        <!-- Nota metodológica -->
+        <div style="background:#e8f4fd; border-radius:8px; padding:14px; border-left:4px solid #0d6efd; margin-bottom:18px;">
+          <h4 style="color:#0d6efd; margin-bottom:8px; font-size:0.9rem;">📐 Metodología de cálculo</h4>
+          <p style="font-size:0.84rem; color:#495057; line-height:1.7; margin-bottom:8px;">
+            Estos tiempos se obtienen directamente del <strong>changelog (historial de cambios)</strong> de cada issue en Jira, consultado vía API con el parámetro <code>expand=changelog</code>. Jira registra automáticamente un timestamp exacto cada vez que alguien cambia el campo <code>status</code> de una HU.
+          </p>
+          <p style="font-size:0.84rem; color:#495057; line-height:1.7; margin-bottom:8px;">
+            El cálculo se realiza en <strong>horas laborales</strong>: jornada de <strong>8 horas efectivas por día</strong> (8:00 AM – 5:00 PM hora Colombia, descontando 1h de almuerzo), <strong>solo días hábiles (lunes a viernes)</strong>. Se excluyen noches, fines de semana y festivos. Un "Día" en este reporte equivale a 8 horas laborales.
+          </p>
+          <p style="font-size:0.84rem; color:#495057; line-height:1.7; margin-bottom:0;">
+            <strong>Nota:</strong> El tiempo en "Backlog → Por Hacer" mide desde la <em>fecha de creación</em> de la HU hasta que se mueve a "Por Hacer". No refleja tiempo de trabajo del desarrollador, sino tiempo de espera en el backlog antes de ser priorizada.
+          </p>
+        </div>
+
+        <!-- BLOQUES DE TRANSICIÓN POR HU -->
+<!-- GD768-16579 (Sprint A) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #6610f2; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#6610f2; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#6610f2; text-decoration:none;">GD768-16579</a> — SR N2: integración propia de un cliente con publicaciones rechazadas por las fotos
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>1 Días | 0 Horas | 5 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 En Progreso → Hecho — <strong>3 Días | 5 Horas | 29 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">ℹ️ La HU nace en Por Hacer (no registra Backlog → Por Hacer). Se reasignó de la cuenta anterior a la nueva el 6-nov.</p>
+        </div>
+
+        <!-- GD768-16638 (Sprint A) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #6610f2; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#6610f2; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#6610f2; text-decoration:none;">GD768-16638</a> — SR N2: cruce de reportes de leads entre Prointegral y Cabal
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>2 Días | 1 Horas | 54 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 En Progreso → Hecho — <strong>2 Días | 1 Horas | 10 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">ℹ️ La HU nace en Por Hacer. Su despliegue se gestionó aparte en <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">GD768-17439</a>.</p>
+        </div>
+
+        <!-- GD768-16434 (Error Productivo) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #dc3545; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#dc3545; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#dc3545; text-decoration:none;">GD768-16434</a> — Error Productivo: leads duplicados de una misma clienta en varios inmuebles
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>6 Días | 3 Horas | 31 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>2 Días | 0 Horas | 3 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🧪 En Progreso → En Pruebas UAT — <strong>8 Días | 4 Horas | 21 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>0 Días | 0 Horas | 39 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>5 Días | 0 Horas | 29 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">⏳ Es el ciclo más largo del mes (23 días calendario): 2 días laborales en Por Hacer, 8 Días | 4 Horas hasta UAT y 5 días laborales esperando Producción.</p>
+        </div>
+
+        <!-- GD768-17427 (Error Productivo) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #dc3545; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#dc3545; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#dc3545; text-decoration:none;">GD768-17427</a> — Error Productivo: [Bug Nueva Infra] opciones de la pantalla de publicación y Mía
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>7 Días | 2 Horas | 30 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🧪 En Progreso → En Pruebas UAT — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🔎 En Pruebas UAT → En Pruebas QC — <strong>0 Días | 0 Horas | 1 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas QC → Pendiente PAP — <strong>0 Días | 0 Horas | 4 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>1 Días | 1 Horas | 43 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">⚡ Todos los estados desde Por Hacer hasta Pendiente PAP se registraron el 20-nov entre 09:24 y 09:30, por lo que las etapas intermedias no tienen tiempo propio.</p>
+        </div>
+
+        <!-- GD768-17429 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#20c997; text-decoration:none;">GD768-17429</a> — Remates: no disparar agentes desde el portal en los botones de WhatsApp y "Quiero que me contacten"
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → En Pruebas UAT — <strong>1 Días | 3 Horas | 42 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>7 Días | 4 Horas | 27 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">⏳ Pendiente de salida a Producción al corte; la mayor parte del ciclo fue espera en UAT.</p>
+        </div>
+
+        <!-- GD768-17439 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#20c997; text-decoration:none;">GD768-17439</a> — Despliegue SR <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">GD768-16638</a>: cruce de reportes de leads entre Prointegral y Cabal
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Pendiente PAP — <strong>0 Días | 0 Horas | 5 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>7 Días | 1 Horas | 1 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+        </div>
+
+        <!-- GD768-17464 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#20c997; text-decoration:none;">GD768-17464</a> — SR N2 [MDSB-1151167]: validar datos ficticios en el registro de leads
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>1 Días | 6 Horas | 53 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 En Progreso → Hecho — <strong>8 Días | 3 Horas | 17 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">ℹ️ La HU nace en Por Hacer. Pasó ~8 días laborales en En Progreso con solo 3h logueadas.</p>
+        </div>
+
+        <!-- GD768-17939 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#20c997; text-decoration:none;">GD768-17939</a> — Publicador: exigir valor mayor a cero y estrato al cambiar el tipo de transacción
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>3 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">↩️ Por Hacer → Backlog → Por Hacer → En Progreso — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🔨 En Progreso → Pendiente PAP → En Pruebas UAT — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>0 Días | 0 Horas | 39 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>1 Días | 6 Horas | 15 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">⚡ Entre las 18:19 y las 18:52 del 18-nov (fuera de jornada) se registraron varios cambios de estado en bloque, con un Por Hacer → Backlog → Por Hacer corregido en el mismo minuto.</p>
+        </div>
+
+        <!-- GD768-17995 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#20c997; text-decoration:none;">GD768-17995</a> — Arriendo: cambiar el texto del botón CTA a 'Quiero que me contacten'
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>2 Días | 4 Horas | 7 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>2 Días | 0 Horas | 34 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🧪 En Progreso → En Pruebas UAT — <strong>0 Días | 6 Horas | 6 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>1 Días | 1 Horas | 8 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+        </div>
+
+        <!-- GD768-18005 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#20c997; text-decoration:none;">GD768-18005</a> — Compra nuevo: no mostrar imágenes/videos eliminados ni rotos en el detalle del proyecto
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>2 Días | 3 Horas | 32 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>0 Días | 0 Horas | 1 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🧪 En Progreso → En Pruebas UAT — <strong>1 Días | 0 Horas | 1 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>2 Días | 7 Horas | 50 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+        </div>
+
+        <!-- GD768-18013 (Sprint B) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#20c997; text-decoration:none;">GD768-18013</a> — Arriendo: eliminar el botón de pantalla completa del mapa en el detalle del inmueble
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → En Progreso — <strong>1 Días | 1 Horas | 41 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🧪 En Progreso → En Pruebas UAT — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">✅ En Pruebas UAT → Pendiente PAP — <strong>0 Días | 0 Horas | 39 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🚀 Pendiente PAP → Producción — <strong>5 Días | 0 Horas | 26 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🏁 Producción → Cerrado — <strong>0 Días | 0 Horas | 0 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#6c757d; margin-top:8px; font-style:italic;">⏳ La mayor parte del ciclo fue espera de despliegue en Pendiente PAP (5 días laborales).</p>
+        </div>
+
+        <!-- GD768-18055 (Error Productivo - En curso) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #dc3545; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#dc3545; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#dc3545; text-decoration:none;">GD768-18055</a> — Error Productivo: validación del origen de unos leads registrados
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>5 Días | 5 Horas | 30 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>0 Días | 0 Horas | 30 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#dc3545; margin-top:8px; font-style:italic;">⚠️ En curso al corte (26-nov): en En Progreso desde el 26-nov (14:45), sin transiciones posteriores aún.</p>
+        </div>
+
+        <!-- GD768-18060 (Sprint B - En curso) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18060" style="color:#20c997; text-decoration:none;">GD768-18060</a> — Arriendo: no mostrar inmuebles sin foto en el listado de resultados
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → Por Hacer — <strong>0 Días | 7 Horas | 26 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📝 Por Hacer → En Progreso — <strong>0 Días | 0 Horas | 3 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#dc3545; margin-top:8px; font-style:italic;">⚠️ En curso al corte (26-nov): en En Progreso desde el 20-nov, sin transiciones posteriores aún.</p>
+        </div>
+
+        <!-- GD768-18092 (Sprint B - En curso) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#20c997; text-decoration:none;">GD768-18092</a> — Tiendas: evitar que los inmuebles destacados se repitan en el listado de resultados
+          </h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">📋 Backlog → En Pruebas QC — <strong>3 Días | 1 Horas | 53 Min</strong></span>
+            <span style="background:#f8f9fa; padding:5px 10px; border-radius:6px; font-size:0.8rem; border:1px solid #dee2e6;">🔎 En Pruebas QC → En Pruebas UAT — <strong>0 Días | 2 Horas | 31 Min</strong></span>
+          </div>
+          <p style="font-size:0.8rem; color:#dc3545; margin-top:8px; font-style:italic;">⚠️ En curso al corte (26-nov): en En Pruebas UAT desde el 26-nov (10:49), sin transiciones posteriores aún.</p>
+        </div>
+
+        <!-- GD768-18112 (Sprint B - Sin iniciar) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#20c997; text-decoration:none;">GD768-18112</a> — Restablecer súper usuario de operación para edición de inmuebles en producción
+          </h4>
+          <p style="font-size:0.8rem; color:#dc3545; font-style:italic;">⚠️ Sin transiciones de estado: la HU sigue en Backlog desde su creación (24-nov), aunque ya registra 6.5h logueadas.</p>
+        </div>
+
+        <!-- GD768-18143 (Sprint B - Sin iniciar) -->
+        <div style="background:white; border-radius:10px; padding:15px; margin-bottom:12px; border-left:4px solid #20c997; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="color:#20c997; margin-bottom:10px; font-size:0.9rem;">
+            <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#20c997; text-decoration:none;">GD768-18143</a> — SR N2: peticiones de un integrador propio rechazadas por las fotos
+          </h4>
+          <p style="font-size:0.8rem; color:#dc3545; font-style:italic;">⚠️ Sin transiciones de estado: la HU nace en Por Hacer (24-nov). Se asignó a Daniel y se agregó al Sprint 22.26 el 26-nov.</p>
+        </div>
+
+        <!-- Nota de análisis -->
+        <div style="margin-top:18px; padding:15px; background:white; border-radius:8px; border-left:4px solid #e83e8c;">
+          <h4 style="color:#e83e8c; margin-bottom:10px; font-size:0.95rem;">📌 Hallazgos sobre tiempos de transición</h4>
+          <ul style="list-style:disc; padding-left:20px; font-size:0.88rem; color:#495057; line-height:1.7;">
+            <li><strong>Tiempo en Backlog (no atribuible al desarrollador):</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a> esperó 7 Días | 2 Horas, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> 6 Días | 3 Horas y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">GD768-18055</a> 5 Días | 5 Horas antes de pasar a Por Hacer, lo que en incidentes productivos retrasa el arranque de la atención. Las HUs de la pruebatón esperaron entre minutos y 2 Días | 4 Horas.</li>
+            <li><strong>Desarrollo efectivo (En Progreso → UAT/PAP/Hecho):</strong> las HUs pequeñas pasaron en menos de un día laboral (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">GD768-17995</a>: 6 Horas | 6 Min) o en 1 día (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a>); los casos de soporte y los incidentes fueron más largos: <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (8 Días | 4 Horas), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">GD768-17464</a> (8 Días | 3 Horas) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a> (3 Días | 5 Horas).</li>
+            <li><strong>Cuello de botella en UAT y en Pendiente PAP → Producción:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">GD768-17429</a> pasó 7 Días | 4 Horas en UAT y sigue pendiente de Producción; <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17439" style="color:#0d6efd;">GD768-17439</a> esperó 7 Días | 1 Hora, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a> 5 Días | 0 Horas y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> 5 Días | 0 Horas para salir a Producción.</li>
+            <li><strong>Sin etapa de QA propia en la mayoría de las HUs:</strong> solo <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">GD768-18092</a> registran En Pruebas QC; el resto pasa directamente a UAT o a Pendiente PAP.</li>
+            <li><strong>Transiciones registradas en bloque:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a> tienen varios cambios de estado en el mismo minuto (o fuera de la jornada de 8 a. m. a 5 p. m.), por lo que sus etapas intermedias registran 0 Min y no reflejan el tiempo real de trabajo.</li>
+            <li><strong>Estados sin avance real en el tablero:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> sigue en Backlog con 6.5h logueadas y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a> se asignó el día del corte.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 7: OBSERVACIONES Y RECOMENDACIONES -->
+    <div class="metric-card observations">
+      <div class="icon">💡</div>
+      <h3>7. Observaciones y Recomendaciones</h3>
+      <div class="description">
+        <div style="padding:15px; background:white; border-radius:8px; border-left:4px solid #28a745; margin-bottom:15px;">
+          <h4 style="color:#28a745; margin-bottom:10px; font-size:0.95rem;">✅ Aspectos Positivos</h4>
+          <ul style="list-style:disc; padding-left:20px; font-size:0.88rem; color:#495057; line-height:1.7;">
+            <li>Salto en cierre de casos: 11 de 16 ítems llegaron a estado terminal (68.8%), frente a 2 de 10 en octubre, con 0 defectos.</li>
+            <li>Saneó el arrastre de octubre: ocho HUs que el mes pasado estaban en curso o sin iniciar se cerraron en noviembre (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15823" style="color:#0d6efd;">15823</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15850" style="color:#0d6efd;">15850</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15852" style="color:#0d6efd;">15852</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15936" style="color:#0d6efd;">15936</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16152" style="color:#0d6efd;">16152</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16153" style="color:#0d6efd;">16153</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16231" style="color:#0d6efd;">16231</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16404" style="color:#0d6efd;">16404</a>). No se contabilizan en este reporte por haberse reportado antes, de modo que su esfuerzo de noviembre no aparece en las 109.3h.</li>
+            <li>Atención de incidentes y soporte: cerró 2 errores productivos (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a>, leads duplicados, y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a>, bug de la nueva infra) y 3 Solicitudes de Cambio de Datos (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">16579</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16638" style="color:#0d6efd;">16638</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">17464</a>).</li>
+            <li>Respuesta ágil a hallazgos de la pruebatón: <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17995" style="color:#0d6efd;">GD768-17995</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18005" style="color:#0d6efd;">GD768-18005</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a> se cerraron entre 2 y 7 días calendario, y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18004" style="color:#0d6efd;">GD768-18004</a> se identificó como duplicada y se canceló.</li>
+            <li>Dedicación registrada del 68.3% de la capacidad (109.3h logueadas de 160h), concentrada en trabajo de alto valor operativo (leads duplicados, reportes de leads por NIT, validaciones del publicador).</li>
+            <li>Continuidad operativa a pesar del cambio de cuenta corporativa: el trabajo quedó trazable y unificado entre ambas cuentas, sin incapacidades ni permisos en el mes.</li>
+          </ul>
+        </div>
+        <div style="padding:15px; background:white; border-radius:8px; border-left:4px solid #ffc107; margin-bottom:15px;">
+          <h4 style="color:#e6a800; margin-bottom:10px; font-size:0.95rem;">⚠️ Puntos de Atención</h4>
+          <ul style="list-style:disc; padding-left:20px; font-size:0.88rem; color:#495057; line-height:1.7;">
+            <li><strong>Sin estimación en ningún ítem:</strong> las 16 HUs reportadas tienen <code>timeoriginalestimate</code> vacío, igual que en octubre. No se puede medir coherencia ni previsibilidad; se recomienda estimar al menos las Historias antes de iniciarlas.</li>
+            <li><strong>Registro de estados y horas inconsistente:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">GD768-18112</a> acumula 6.5h logueadas estando en Backlog, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18013" style="color:#0d6efd;">GD768-18013</a> se cerró con 0h y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17939" style="color:#0d6efd;">GD768-17939</a> tienen varias transiciones en el mismo minuto.</li>
+            <li><strong>Trabajo abierto al corte:</strong> 3 ítems en curso (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">18055</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18060" style="color:#0d6efd;">18060</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18092" style="color:#0d6efd;">18092</a>) y 2 sin iniciar (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18112" style="color:#0d6efd;">18112</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">18143</a>) se arrastran a diciembre; conviene cerrarlos en el siguiente sprint.</li>
+            <li><strong>Ciclos largos y esperas:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> tardó 23 días calendario, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17429" style="color:#0d6efd;">GD768-17429</a> pasó 7 Días | 4 Horas en UAT y sigue sin salir a Producción, y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17464" style="color:#0d6efd;">GD768-17464</a> estuvo ~8 días laborales En Progreso con 3h logueadas. Conviene revisar bloqueos o dependencias que expliquen esos tiempos.</li>
+            <li><strong>Espera en Backlog de incidentes productivos:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-17427" style="color:#0d6efd;">GD768-17427</a> (7 Días), <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (6 Días) y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18055" style="color:#0d6efd;">GD768-18055</a> (5 Días) esperaron más de 5 días laborales antes de pasar a Por Hacer. No es atribuible al desarrollador, pero conviene priorizar antes los incidentes productivos.</li>
+            <li><strong>Solicitudes recurrentes del mismo cliente:</strong> <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-18143" style="color:#0d6efd;">GD768-18143</a> reabre el problema de rechazos por fotos ya atendido en <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a>. Se recomienda un análisis de causa raíz de las validaciones de fotos de la API de integradores.</li>
+            <li><strong>Horas no logueadas:</strong> 50.7h (31.7%) sin registro en subtareas de HUs, por encima del 10–20% esperado para ceremonias y soporte. Parte del esfuerzo de noviembre se dedicó a cerrar HUs de octubre que no se cuentan aquí, y las horas de <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16434" style="color:#0d6efd;">GD768-16434</a> (creada el 27-oct) pueden incluir registros de octubre.</li>
+            <li><strong>Alcance del reporte:</strong> se excluyeron las 10 HUs ya reportadas en meses anteriores (<a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15678" style="color:#0d6efd;">GD768-15678</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15823" style="color:#0d6efd;">GD768-15823</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15850" style="color:#0d6efd;">GD768-15850</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15852" style="color:#0d6efd;">GD768-15852</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-15936" style="color:#0d6efd;">GD768-15936</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16105" style="color:#0d6efd;">GD768-16105</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16152" style="color:#0d6efd;">GD768-16152</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16153" style="color:#0d6efd;">GD768-16153</a>, <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16231" style="color:#0d6efd;">GD768-16231</a> y <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16404" style="color:#0d6efd;">GD768-16404</a>).</li>
+            <li><strong>Transición de cuenta:</strong> verificar que todas las HUs queden asignadas a la cuenta nueva (<code>daniel.bueno.ext@segurosbolivar.com</code>); <a href="https://jirasegurosbolivar.atlassian.net/browse/GD768-16579" style="color:#0d6efd;">GD768-16579</a> se reasignó desde la cuenta anterior el 6-nov.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:40px; padding-top:20px; border-top:2px solid #e9ecef; color:#666; font-size:0.9rem;">
+    <p>📅 Reporte mensual · Noviembre 2026 · 🏗️ [GD-768] E.O. Ciencuadras &amp; Ecosistema Home · Operación Ciencuadras — Servicios Bolívar</p>
+  </div>
+
+</div>
+</body>
+</html>
